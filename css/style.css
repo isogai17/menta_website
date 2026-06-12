@@ -1,0 +1,237 @@
+@charset "UTF-8";
+
+/* ==========================================================================
+   CSS設計について
+   --------------------------------------------------------------------------
+   FLOCSSをベースにしたレイヤー構成で記述しています。
+   1. Foundation … デザイントークン(変数)・リセット・ベーススタイル
+   2. Layout     … ページの骨格(接頭辞 l-)
+   3. Component  … 再利用できる小さな部品(接頭辞 c-)
+   4. Project    … ページ固有のまとまり(接頭辞 p-)
+   命名はBEM(Block__Element--Modifier)に従います。
+   ========================================================================== */
+
+/* ==========================================================================
+   Foundation
+   ========================================================================== */
+
+/* デザイントークン
+   色や余白はここを直すだけで全体に反映される */
+:root {
+  --color-text: #333;
+  --color-background: #f4f9ff;
+  --color-surface: #fff;
+  --color-border: #dedede;
+
+  --font-family-base: "Helvetica Neue", Arial,
+    "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+  --font-size-base: 0.875rem;  /* 14px */
+  --font-size-small: 0.625rem; /* 10px */
+
+  --content-width: 1000px;
+  --inner-width: 600px;
+
+  --space-s: 15px;
+  --space-m: 30px;
+  --space-l: 60px;
+  --space-xl: 100px;
+}
+
+/* リセット */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body,
+h1,
+h2,
+h3,
+p,
+ol,
+dl,
+dd,
+figure {
+  margin: 0;
+  padding: 0;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  vertical-align: bottom;
+}
+
+a {
+  color: inherit;
+}
+
+/* ベース */
+body {
+  background-color: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-base);
+  line-height: 1.7;
+}
+
+/* ==========================================================================
+   Layout
+   ========================================================================== */
+
+/* ページ全体のコンテナ */
+.l-container {
+  max-width: var(--content-width);
+  margin: 0 auto;
+}
+
+/* セクション内のコンテンツ幅 */
+.l-inner {
+  max-width: var(--inner-width);
+  margin: 0 auto;
+}
+
+/* ヘッダー */
+.l-header {
+  margin-top: var(--space-l);
+}
+
+.l-header__logo {
+  width: 160px;
+  margin-bottom: var(--space-s);
+}
+
+.l-header__logo-link {
+  display: block;
+}
+
+/* フッター */
+.l-footer {
+  padding: var(--space-s) 0;
+  text-align: center;
+}
+
+.l-footer__copyright {
+  font-size: var(--font-size-small);
+}
+
+/* ==========================================================================
+   Component
+   ========================================================================== */
+
+/* セクション見出し */
+.c-heading {
+  margin-bottom: var(--space-m);
+  font-size: 1.25rem;
+  font-weight: bold;
+  letter-spacing: 0.05em;
+}
+
+/* テキストリンク */
+.c-text-link {
+  text-decoration: underline;
+}
+
+.c-text-link:hover {
+  text-decoration: none;
+}
+
+/* ==========================================================================
+   Project
+   ========================================================================== */
+
+/* メインビジュアル
+   -------------------------------------------------------------------------- */
+.p-mainvisual {
+  margin-bottom: var(--space-l);
+}
+
+/* INDEX
+   -------------------------------------------------------------------------- */
+.p-index {
+  padding: var(--space-m) 0;
+  background-color: var(--color-surface);
+}
+
+.p-index__list {
+  padding-left: 1.5em;
+}
+
+.p-index__item {
+  margin-bottom: 20px;
+}
+
+.p-index__item:last-child {
+  margin-bottom: 0;
+}
+
+/* DETAIL
+   -------------------------------------------------------------------------- */
+.p-detail {
+  padding: var(--space-l) 0 var(--space-xl);
+}
+
+.p-detail__body {
+  display: flex;
+  align-items: flex-start;
+}
+
+.p-detail__image {
+  flex-shrink: 0;
+  width: 270px;
+  margin-right: var(--space-l);
+}
+
+.p-detail__title {
+  margin-bottom: var(--space-s);
+  font-size: 1rem;
+}
+
+.p-detail__data {
+  display: flex;
+  flex-wrap: wrap;
+  margin-bottom: var(--space-s);
+  border-top: 1px solid var(--color-border);
+}
+
+.p-detail__term {
+  width: 25%;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--color-border);
+  font-weight: normal;
+}
+
+.p-detail__description {
+  width: 75%;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.p-detail__note {
+  margin-bottom: var(--space-s);
+}
+
+/* ==========================================================================
+   Media Queries (タブレット以下: 1024px)
+   ========================================================================== */
+@media screen and (max-width: 1024px) {
+  .l-inner {
+    padding: 0 40px;
+  }
+
+  .l-header,
+  .p-mainvisual {
+    padding: 0 10px;
+  }
+
+  .p-detail__body {
+    flex-direction: column;
+  }
+
+  .p-detail__image {
+    width: 100%;
+    margin-right: 0;
+    margin-bottom: var(--space-m);
+  }
+}
