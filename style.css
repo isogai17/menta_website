@@ -1,3 +1,37 @@
+:root {
+  --bg-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  --surface: #ffffff;
+  --surface-hover: #fafaff;
+  --text: #333333;
+  --text-muted: #888888;
+  --text-faint: #aaaaaa;
+  --border: #f0f0f5;
+  --input-border: #e0e0e0;
+  --chip-bg: #f0f0f5;
+  --chip-hover: #e5e5ef;
+  --accent: #667eea;
+  --accent-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  --danger: #ff6b6b;
+  --title: #4a4a8a;
+  --shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+}
+
+[data-theme="dark"] {
+  --bg-gradient: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  --surface: #1f2233;
+  --surface-hover: #262a3f;
+  --text: #e8e8f0;
+  --text-muted: #9a9ab0;
+  --text-faint: #6a6a80;
+  --border: #2e3248;
+  --input-border: #3a3f58;
+  --chip-bg: #2a2e44;
+  --chip-hover: #343954;
+  --accent: #8b9cf5;
+  --title: #b8c0f5;
+  --shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
 * {
   box-sizing: border-box;
   margin: 0;
@@ -7,28 +41,56 @@
 body {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue",
     "Hiragino Sans", "Noto Sans JP", sans-serif;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: var(--bg-gradient);
   min-height: 100vh;
   padding: 20px;
-  color: #333;
+  color: var(--text);
   -webkit-font-smoothing: antialiased;
+  transition: background 0.3s;
 }
 
 .container {
   max-width: 600px;
   margin: 40px auto;
-  background: #fff;
+  background: var(--surface);
   border-radius: 16px;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+  box-shadow: var(--shadow);
   padding: 32px;
+  transition: background 0.3s;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 24px;
+  position: relative;
 }
 
 .title {
   text-align: center;
   font-size: 2rem;
-  margin-bottom: 24px;
-  color: #4a4a8a;
+  color: var(--title);
   letter-spacing: 0.05em;
+}
+
+.theme-toggle {
+  position: absolute;
+  right: 0;
+  font-size: 1.3rem;
+  background: var(--chip-bg);
+  border: none;
+  border-radius: 50%;
+  width: 42px;
+  height: 42px;
+  cursor: pointer;
+  transition: transform 0.2s, background 0.2s;
+}
+
+.theme-toggle:hover {
+  background: var(--chip-hover);
+  transform: rotate(15deg);
 }
 
 .input-area {
@@ -41,14 +103,16 @@ body {
   flex: 1;
   padding: 12px 16px;
   font-size: 1rem;
-  border: 2px solid #e0e0e0;
+  border: 2px solid var(--input-border);
   border-radius: 8px;
   outline: none;
+  background: var(--surface);
+  color: var(--text);
   transition: border-color 0.2s;
 }
 
 .todo-input:focus {
-  border-color: #667eea;
+  border-color: var(--accent);
 }
 
 .add-button {
@@ -56,7 +120,7 @@ body {
   font-size: 1rem;
   font-weight: 600;
   color: #fff;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: var(--accent-gradient);
   border: none;
   border-radius: 8px;
   cursor: pointer;
@@ -80,10 +144,13 @@ body {
 }
 
 .filter-button {
-  padding: 8px 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
   font-size: 0.9rem;
-  background: #f0f0f5;
-  color: #666;
+  background: var(--chip-bg);
+  color: var(--text-muted);
   border: 2px solid transparent;
   border-radius: 20px;
   cursor: pointer;
@@ -91,13 +158,26 @@ body {
 }
 
 .filter-button:hover {
-  background: #e5e5ef;
+  background: var(--chip-hover);
 }
 
 .filter-button.active {
-  background: #667eea;
+  background: var(--accent);
   color: #fff;
-  border-color: #667eea;
+  border-color: var(--accent);
+}
+
+.badge {
+  font-size: 0.75rem;
+  background: rgba(0, 0, 0, 0.15);
+  border-radius: 10px;
+  padding: 1px 7px;
+  min-width: 20px;
+  text-align: center;
+}
+
+.filter-button.active .badge {
+  background: rgba(255, 255, 255, 0.25);
 }
 
 .todo-list {
@@ -109,13 +189,13 @@ body {
   align-items: center;
   gap: 12px;
   padding: 14px 12px;
-  border-bottom: 1px solid #f0f0f5;
+  border-bottom: 1px solid var(--border);
   transition: background-color 0.15s;
   animation: fadeIn 0.25s ease-out;
 }
 
 .todo-item:hover {
-  background: #fafaff;
+  background: var(--surface-hover);
 }
 
 @keyframes fadeIn {
@@ -133,7 +213,7 @@ body {
   width: 22px;
   height: 22px;
   cursor: pointer;
-  accent-color: #667eea;
+  accent-color: var(--accent);
   flex-shrink: 0;
 }
 
@@ -146,14 +226,25 @@ body {
 
 .todo-item.completed .todo-text {
   text-decoration: line-through;
-  color: #aaa;
+  color: var(--text-faint);
+}
+
+.edit-input {
+  flex: 1;
+  font-size: 1rem;
+  padding: 6px 10px;
+  border: 2px solid var(--accent);
+  border-radius: 6px;
+  outline: none;
+  background: var(--surface);
+  color: var(--text);
 }
 
 .delete-button {
   padding: 6px 12px;
   font-size: 0.85rem;
   color: #fff;
-  background: #ff6b6b;
+  background: var(--danger);
   border: none;
   border-radius: 6px;
   cursor: pointer;
@@ -173,7 +264,7 @@ body {
 .empty-message {
   text-align: center;
   padding: 40px 0;
-  color: #aaa;
+  color: var(--text-faint);
   font-style: italic;
   display: none;
 }
@@ -188,25 +279,32 @@ body {
   align-items: center;
   margin-top: 20px;
   padding-top: 16px;
-  border-top: 1px solid #f0f0f5;
+  border-top: 1px solid var(--border);
   font-size: 0.9rem;
-  color: #888;
+  color: var(--text-muted);
 }
 
 .clear-button {
   padding: 6px 12px;
   font-size: 0.85rem;
-  color: #888;
+  color: var(--text-muted);
   background: transparent;
-  border: 1px solid #ddd;
+  border: 1px solid var(--input-border);
   border-radius: 6px;
   cursor: pointer;
   transition: all 0.2s;
 }
 
 .clear-button:hover {
-  color: #ff6b6b;
-  border-color: #ff6b6b;
+  color: var(--danger);
+  border-color: var(--danger);
+}
+
+.hint {
+  margin-top: 16px;
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--text-faint);
 }
 
 @media (max-width: 480px) {
@@ -222,7 +320,16 @@ body {
 
   .title {
     font-size: 1.5rem;
+  }
+
+  .header {
     margin-bottom: 16px;
+  }
+
+  .theme-toggle {
+    width: 36px;
+    height: 36px;
+    font-size: 1.1rem;
   }
 
   .input-area {
@@ -235,7 +342,8 @@ body {
 
   .filter-button {
     flex: 1;
-    min-width: 80px;
+    justify-content: center;
+    min-width: 90px;
   }
 
   .footer {

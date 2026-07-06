@@ -3,12 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
   <title>ToDoアプリ</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <main class="container">
-    <h1 class="title">ToDoリスト</h1>
+    <header class="header">
+      <h1 class="title">ToDoリスト</h1>
+      <button type="button" class="theme-toggle" id="theme-toggle" aria-label="テーマ切り替え">🌙</button>
+    </header>
 
     <form class="input-area" id="todo-form">
       <input
@@ -17,25 +21,34 @@
         class="todo-input"
         placeholder="新しいタスクを入力..."
         autocomplete="off"
+        maxlength="200"
         required
       >
       <button type="submit" class="add-button">追加</button>
     </form>
 
-    <div class="filter-area" role="tablist">
-      <button class="filter-button active" data-filter="all" role="tab">すべて</button>
-      <button class="filter-button" data-filter="active" role="tab">未完了</button>
-      <button class="filter-button" data-filter="completed" role="tab">完了済み</button>
+    <div class="filter-area" role="tablist" aria-label="タスクのフィルター">
+      <button class="filter-button active" data-filter="all" role="tab" aria-selected="true">
+        すべて <span class="badge" id="count-all">0</span>
+      </button>
+      <button class="filter-button" data-filter="active" role="tab" aria-selected="false">
+        未完了 <span class="badge" id="count-active">0</span>
+      </button>
+      <button class="filter-button" data-filter="completed" role="tab" aria-selected="false">
+        完了済み <span class="badge" id="count-completed">0</span>
+      </button>
     </div>
 
-    <ul class="todo-list" id="todo-list"></ul>
+    <ul class="todo-list" id="todo-list" aria-live="polite"></ul>
 
     <p class="empty-message" id="empty-message">タスクはありません</p>
 
     <footer class="footer">
       <span id="task-count">0 件のタスク</span>
-      <button class="clear-button" id="clear-completed">完了済みを削除</button>
+      <button type="button" class="clear-button" id="clear-completed">完了済みを削除</button>
     </footer>
+
+    <p class="hint">ヒント: タスクをダブルクリックで編集できます</p>
   </main>
 
   <script src="script.js"></script>
